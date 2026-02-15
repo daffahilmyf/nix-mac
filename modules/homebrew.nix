@@ -44,6 +44,7 @@
       "hyperfine"
       "btop"
       "buf"
+      "vault"
       "awscli"
       "terraform"
       "terragrunt"
