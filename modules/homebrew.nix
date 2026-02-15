@@ -11,6 +11,7 @@
     taps = [
       "hashicorp/tap"
       "oven-sh/bun"
+      "anomalyco/tap"
     ];
     brews = [
       "act"
@@ -44,6 +45,7 @@
       "hyperfine"
       "btop"
       "buf"
+      "anomalyco/tap/opencode"
       "vault"
       "awscli"
       "terraform"
@@ -92,6 +94,7 @@
       "slack"
       "whatsapp"
       "tailscale-app"
+      "opencode-desktop"
       "visual-studio-code"
       "redis-insight"
       "zed"
