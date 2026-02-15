@@ -44,6 +44,7 @@
       kctx = "kubectx";
       kseal = "kubeseal --controller-name sealed-secrets --controller-namespace sealed-secrets --cert ~/.kube/sealed-secrets-cert.pem";
       kseal-example = "echo 'kseal --format yaml --namespace your-namespace < secret.yaml > sealed-secret.yaml'";
+      vault = "VAULT_ADDR=https://vault.tesutotech.my.id vault";
     };
     initContent = ''
       # Use Homebrew completions when available
@@ -78,6 +79,7 @@
     GOPATH = "$HOME/go";
     GOBIN = "$HOME/go/bin";
     KUBECONFIG = "$HOME/.kube/k3s.yaml";
+    VAULT_ADDR = "https://vault.tesutotech.my.id";
   };
 
   home.sessionPath = [
