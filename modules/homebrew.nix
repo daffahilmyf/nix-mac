@@ -46,9 +46,9 @@
       "btop"
       "buf"
       "anomalyco/tap/opencode"
-      "vault"
+      "hashicorp/tap/vault"
       "awscli"
-      "terraform"
+      "hashicorp/tap/terraform"
       "terragrunt"
       "age"
       "nvm"
@@ -65,6 +65,7 @@
       "zsh-autocomplete"
     ];
     casks = [
+      "claude"
       "cloudflare-warp"
       "font-0xproto-nerd-font"
       "font-3270-nerd-font"
@@ -90,6 +91,7 @@
       "docker-desktop"
       "google-chrome"
       "hashicorp-vagrant"
+      "cursor"
       "postman"
       "slack"
       "whatsapp"

@@ -8,7 +8,7 @@ It is organized to be reusable across multiple hosts and users while keeping cha
 - `flake.nix`: Entry point and input pinning.
 - `hosts/`: Host-specific definitions.
   - `hosts/common.nix`: Shared system config across hosts.
-  - `hosts/simple/default.nix`: One host profile wiring modules + user.
+  - `hosts/daffa-dev/default.nix`: Host profile wiring modules + user.
 - `modules/`: Reusable modules.
   - `modules/nix.nix`: Nix settings, GC policy, configuration revision.
   - `modules/system.nix`: System services and shells.
@@ -27,10 +27,10 @@ It is organized to be reusable across multiple hosts and users while keeping cha
 
 ```sh
 # build only
- darwin-rebuild build --flake .#simple
+ sudo darwin-rebuild build --flake .#daffa-dev
 
 # apply the configuration
- darwin-rebuild switch --flake .#simple
+ sudo darwin-rebuild switch --flake .#daffa-dev
 ```
 
 ## Common edits
@@ -44,4 +44,6 @@ It is organized to be reusable across multiple hosts and users while keeping cha
 - `system.stateVersion = 6;` matches current nix-darwin defaults; only change if you understand the implications.
 - The current host name is `Daffa` and user is `daffahilmyf`.
 - The flake configuration name is `daffa-dev`.
-- Homebrew is enabled with an empty set of taps/brews/casks; add what you need in `modules/homebrew.nix`.
+- Homebrew formulae and casks are declared in `modules/homebrew.nix`.
+- Homebrew activation uses `cleanup = "zap"`; unmanaged Homebrew packages and cask data can be removed during switch.
+- `opencode` is installed through Homebrew; Bun remains available as a runtime and package manager.

@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   home.stateVersion = "24.05";
 
@@ -96,9 +96,4 @@
     force = true;
   };
 
-  home.activation.installBunGlobals = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    if command -v bun >/dev/null 2>&1; then
-      bun add -g opencode-ai >/dev/null 2>&1 || true
-    fi
-  '';
 }
