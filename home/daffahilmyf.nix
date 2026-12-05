@@ -97,6 +97,10 @@ in
     # OrbStack's CLIs (docker, orb, ...). OrbStack normally adds this to .zprofile itself, which
     # home-manager owns.
     "${home}/.orbstack/bin"
+    # Kiri's tap cask installs only the app; its CLIs live inside it, and `kiri setup` can't edit
+    # the home-manager-managed .zshrc to add them itself.
+    "/Applications/Kiri.app/Contents/MacOS"
+    "/Applications/Kiri.app/Contents/Resources/bin"
   ];
 
   xdg.configFile."zellij/config.kdl" = {
