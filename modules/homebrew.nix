@@ -38,7 +38,6 @@
       "openssh"
       "poetry"
       { name = "pnpm"; args = [ "--overwrite" ]; }
-      "python@3.12"
       "uv"
       "zellij"
       "zsh-autocomplete"

@@ -23,7 +23,6 @@
   };
 
   programs.starship.enable = true;
-  programs.pyenv.enable = true;
   programs.direnv = {
     enable = true;
     enableZshIntegration = true;
@@ -75,13 +74,13 @@
   };
 
   home.sessionPath = [
+    "$HOME/.local/bin"
     "/opt/homebrew/bin"
     "/opt/homebrew/sbin"
     "$HOME/.cargo/bin"
     "$HOME/.bun/bin"
     "$GOBIN"
     "/opt/homebrew/opt/openjdk/bin"
-    "$HOME/.local/bin"
   ];
 
   xdg.configFile."zellij/config.kdl" = {
