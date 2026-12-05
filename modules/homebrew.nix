@@ -27,6 +27,8 @@
       "dbeaver-community"
       "discord"
       "docker-desktop"
+      # Trying Kiri as a Docker Desktop replacement; drop docker-desktop once it holds up.
+      "kiri"
       "google-chrome"
       "hashicorp-vagrant"
       "opencode-desktop"
