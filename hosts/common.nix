@@ -28,6 +28,8 @@
     # Containers, Kubernetes and infra
     act
     awscli2
+    docker-credential-helpers
+    kubectl
     kubectx
     kubernetes-helm
     kubeseal

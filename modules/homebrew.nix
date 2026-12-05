@@ -12,7 +12,6 @@
     };
     taps = [
       "hashicorp/tap"
-      "libracoder/kiri"
     ];
     brews = [
       # HashiCorp tools are unfree, so the Nix cache has no prebuilt binaries for them.
@@ -32,9 +31,8 @@
       "cursor"
       "dbeaver-community"
       "discord"
-      "docker-desktop"
-      # Trying Kiri as a Docker Desktop replacement; drop docker-desktop once it holds up.
-      "libracoder/kiri/kiri"
+      # Container runtime (replaces Docker Desktop); ships docker, compose, buildx and kubectl.
+      "orbstack"
       "google-chrome"
       "hashicorp-vagrant"
       "opencode-desktop"
