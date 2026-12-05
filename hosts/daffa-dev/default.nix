@@ -18,6 +18,7 @@
     ../../modules/home-manager.nix
     ../../modules/homebrew.nix
     ../../modules/power.nix
+    ../../modules/awake.nix
   ];
 
   networking.hostName = hostName;
