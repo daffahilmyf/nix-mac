@@ -1,9 +1,9 @@
 { pkgs, ... }:
 {
   home.stateVersion = "24.05";
+  home.enableNixpkgsReleaseCheck = false;
 
   home.packages = with pkgs; [
-    discord
     spotify
   ];
 
@@ -25,6 +25,10 @@
   programs.starship.enable = true;
   programs.pyenv.enable = true;
   programs.direnv = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+  programs.zoxide = {
     enable = true;
     enableZshIntegration = true;
   };
@@ -67,11 +71,6 @@
       if [[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ]]; then
         source "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
       fi
-
-      # zoxide
-      if command -v zoxide >/dev/null 2>&1; then
-        eval "$(zoxide init zsh)"
-      fi
     '';
   };
 
@@ -83,12 +82,15 @@
   };
 
   home.sessionPath = [
+    "/opt/homebrew/bin"
+    "/opt/homebrew/sbin"
     "/nix/var/nix/profiles/default/bin"
     "/nix/var/nix/profiles/default/sbin"
     "$HOME/.cargo/bin"
     "$HOME/.bun/bin"
     "$GOBIN"
     "/opt/homebrew/opt/openjdk/bin"
+    "$HOME/.local/bin"
   ];
 
   xdg.configFile."zellij/config.kdl" = {

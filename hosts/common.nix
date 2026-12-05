@@ -1,13 +1,29 @@
 { pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
+    age
+    bat
+    btop
+    delta
     docker
+    eza
+    fd
+    fzf
     git
     go
+    htop
+    hyperfine
+    jq
+    lazydocker
+    lazygit
+    ripgrep
     cargo
     rustc
+    sops
     tailscale
+    tldr
     vim
     wireguard-tools
+    yq
   ];
 }
