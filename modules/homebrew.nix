@@ -10,7 +10,10 @@
     onActivation = {
       cleanup = "zap";
     };
-    taps = [ "hashicorp/tap" ];
+    taps = [
+      "hashicorp/tap"
+      "libracoder/kiri"
+    ];
     brews = [
       # HashiCorp tools are unfree, so the Nix cache has no prebuilt binaries for them.
       "hashicorp/tap/terraform"
@@ -28,7 +31,7 @@
       "discord"
       "docker-desktop"
       # Trying Kiri as a Docker Desktop replacement; drop docker-desktop once it holds up.
-      "kiri"
+      "libracoder/kiri/kiri"
       "google-chrome"
       "hashicorp-vagrant"
       "opencode-desktop"
