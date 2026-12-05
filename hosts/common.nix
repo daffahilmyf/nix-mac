@@ -22,7 +22,6 @@
 
     # Secrets and networking
     age
-    cloudflared
     sops
     wireguard-tools
 

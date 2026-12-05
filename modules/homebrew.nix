@@ -18,6 +18,9 @@
       # HashiCorp tools are unfree, so the Nix cache has no prebuilt binaries for them.
       "hashicorp/tap/terraform"
       "hashicorp/tap/vault"
+      # The Cloudflare Tunnel system service (/Library/LaunchDaemons/com.cloudflare.cloudflared.plist)
+      # runs /opt/homebrew/bin/cloudflared, so it has to come from Homebrew.
+      "cloudflared"
       # Homebrew's OpenSSH supports FIDO/security keys out of the box.
       "openssh"
     ];
