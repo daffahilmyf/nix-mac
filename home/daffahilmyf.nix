@@ -94,6 +94,9 @@ in
     "${home}/.cargo/bin"
     "${home}/.bun/bin"
     "${home}/go/bin"
+    # Kiri's tap cask installs only the app; its CLI lives inside it, and `kiri setup` can't edit
+    # the home-manager-managed .zshrc to add this itself.
+    "/Applications/Kiri.app/Contents/MacOS"
   ];
 
   xdg.configFile."zellij/config.kdl" = {
