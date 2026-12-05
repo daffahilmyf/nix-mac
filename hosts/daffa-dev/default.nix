@@ -1,5 +1,14 @@
-{ hostName, system, username }:
-{ config, pkgs, inputs, ... }:
+{
+  hostName,
+  system,
+  username,
+}:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 {
   imports = [
     ../common.nix

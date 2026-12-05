@@ -1,7 +1,9 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
+let
+  home = config.home.homeDirectory;
+in
 {
   home.stateVersion = "24.05";
-  home.enableNixpkgsReleaseCheck = false;
 
   home.packages = with pkgs; [
     spotify
@@ -12,7 +14,7 @@
     user = {
       name = "Daffa Hilmy Fadhlurrohman";
       email = "daffahilmanafrizal@gmail.com";
-      signingKey = "/Users/daffahilmyf/.ssh/github.pub";
+      signingKey = "${home}/.ssh/github.pub";
     };
     gpg = {
       format = "ssh";
@@ -20,6 +22,19 @@
     commit = {
       gpgsign = true;
     };
+  };
+
+  programs.go = {
+    enable = true;
+    env = {
+      GOPATH = "${home}/go";
+      GOBIN = "${home}/go/bin";
+    };
+  };
+
+  programs.java = {
+    enable = true;
+    package = pkgs.jdk27;
   };
 
   programs.starship.enable = true;
@@ -35,10 +50,22 @@
   programs.zsh = {
     enable = true;
     enableCompletion = true;
+    # Only rebuild the completion cache once a day; otherwise load it as-is.
+    completionInit = ''
+      autoload -Uz compinit
+      _zcompdump="''${ZDOTDIR:-$HOME}/.zcompdump"
+      if [[ -f $_zcompdump && -z $(find "$_zcompdump" -mtime +1 2>/dev/null) ]]; then
+        compinit -C -d "$_zcompdump"
+      else
+        compinit -d "$_zcompdump"
+      fi
+      unset _zcompdump
+    '';
     autosuggestion.enable = true;
     oh-my-zsh = {
       enable = true;
-      theme = "robbyrussell";
+      # Prompt comes from starship; oh-my-zsh is only here for the git aliases.
+      theme = "";
       plugins = [ "git" ];
     };
     shellAliases = {
@@ -50,42 +77,27 @@
       vault = "VAULT_ADDR=https://vault.tesutotech.my.id vault";
     };
     initContent = ''
-      # Use Homebrew completions when available
-      if [[ -d /opt/homebrew/share/zsh/site-functions ]]; then
-        fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
-      fi
-
-      # nvm (installed via Homebrew)
-      export NVM_DIR="$HOME/.nvm"
-      if [[ -s "/opt/homebrew/opt/nvm/nvm.sh" ]]; then
-        source "/opt/homebrew/opt/nvm/nvm.sh"
-      fi
-      if [[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ]]; then
-        source "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
-      fi
+      # Node version manager: fnm reads .nvmrc / .node-version and switches on cd
+      eval "$(fnm env --use-on-cd --version-file-strategy=recursive --shell zsh)"
     '';
   };
 
   home.sessionVariables = {
-    GOPATH = "$HOME/go";
-    GOBIN = "$HOME/go/bin";
-    KUBECONFIG = "$HOME/.kube/k3s.yaml";
+    KUBECONFIG = "${home}/.kube/k3s.yaml";
     VAULT_ADDR = "https://vault.tesutotech.my.id";
   };
 
   home.sessionPath = [
-    "$HOME/.local/bin"
+    "${home}/.local/bin"
     "/opt/homebrew/bin"
     "/opt/homebrew/sbin"
-    "$HOME/.cargo/bin"
-    "$HOME/.bun/bin"
-    "$GOBIN"
-    "/opt/homebrew/opt/openjdk/bin"
+    "${home}/.cargo/bin"
+    "${home}/.bun/bin"
+    "${home}/go/bin"
   ];
 
   xdg.configFile."zellij/config.kdl" = {
     source = if pkgs.stdenv.isDarwin then ./zellij/config.darwin.kdl else ./zellij/config.linux.kdl;
     force = true;
   };
-
 }
