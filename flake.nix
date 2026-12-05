@@ -8,9 +8,12 @@
 
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+
+    bend.url = "github:bendlang/bend";
+    bend.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager }:
+  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager, ... }:
   let
     mkDarwinSystem = { hostName, system, username }: nix-darwin.lib.darwinSystem {
       inherit system;

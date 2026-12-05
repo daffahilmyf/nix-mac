@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
   environment.systemPackages = with pkgs; [
     age
@@ -21,5 +21,6 @@
     vim
     wireguard-tools
     yq
+    inputs.bend.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }
