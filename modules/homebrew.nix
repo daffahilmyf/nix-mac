@@ -39,7 +39,6 @@
       "poetry"
       { name = "pnpm"; args = [ "--overwrite" ]; }
       "python@3.12"
-      "rust"
       "uv"
       "zellij"
       "zsh-autocomplete"

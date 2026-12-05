@@ -9,5 +9,7 @@
     options = "--delete-older-than 7d";
   };
 
+  nix.optimise.automatic = true;
+
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
 }

@@ -5,7 +5,6 @@
     bat
     btop
     delta
-    docker
     eza
     fd
     fzf
@@ -17,10 +16,7 @@
     lazydocker
     lazygit
     ripgrep
-    cargo
-    rustc
     sops
-    tailscale
     tldr
     vim
     wireguard-tools

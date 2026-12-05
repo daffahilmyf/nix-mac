@@ -56,13 +56,6 @@
         fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
       fi
 
-      # Ensure nix and nix-darwin are on PATH (Terminal + Zellij)
-      if [[ -f /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]]; then
-        source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
-      elif [[ -f /nix/var/nix/profiles/default/etc/profile.d/nix.sh ]]; then
-        source /nix/var/nix/profiles/default/etc/profile.d/nix.sh
-      fi
-
       # nvm (installed via Homebrew)
       export NVM_DIR="$HOME/.nvm"
       if [[ -s "/opt/homebrew/opt/nvm/nvm.sh" ]]; then
@@ -84,8 +77,6 @@
   home.sessionPath = [
     "/opt/homebrew/bin"
     "/opt/homebrew/sbin"
-    "/nix/var/nix/profiles/default/bin"
-    "/nix/var/nix/profiles/default/sbin"
     "$HOME/.cargo/bin"
     "$HOME/.bun/bin"
     "$GOBIN"
